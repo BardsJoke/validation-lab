@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация — Валидация и безопасность</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="auth-box">
+      <div class="badge">ДВУХУРОВНЕВАЯ ВАЛИДАЦИЯ · ПМ.03</div>
+      <h1>Регистрация</h1>
+      <p class="subtitle">Единый модуль rules.js, bcrypt, helmet и rate-limit</p>
+
+      <form id="registerForm" novalidate>
+        <div class="field-group">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Иван Петров" autocomplete="name" />
+          <p class="error-text" id="nameError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="ivan@example.ru" autocomplete="email" />
+          <p class="error-text" id="emailError"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password" placeholder="Password1" autocomplete="new-password" />
+          <p class="error-text" id="passwordError"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="age">Возраст</label>
+            <input type="number" id="age" name="age" placeholder="25" min="18" max="120" />
+            <p class="error-text" id="ageError"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 999 123-45-67" autocomplete="tel" />
+            <p class="error-text" id="phoneError"></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="submitBtn">Зарегистрироваться</button>
+          <button type="button" class="btn-secondary" id="bigPayloadBtn" title="Отправить JSON размером 15 КБ для проверки лимита 10 КБ">Тест &gt; 10 КБ</button>
+        </div>
+      </form>
+
+      <div id="serverResponse" class="response-box hidden"></div>
+    </section>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
